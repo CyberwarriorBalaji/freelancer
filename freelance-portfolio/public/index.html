@@ -12,6 +12,7 @@
       --primary: #38bdf8;
       --primary-dark: #0284c7;
       --accent: #22c55e;
+      --accent-dark: #16a34a;
       --text: #f8fafc;
       --muted: #94a3b8;
       --border: #334155;
@@ -127,6 +128,7 @@
       cursor: pointer;
       border: none;
       font-size: 1rem;
+      text-align: center;
     }
 
     .btn-primary {
@@ -136,6 +138,16 @@
 
     .btn-primary:hover {
       background: var(--primary-dark);
+      color: #fff;
+    }
+
+    .btn-whatsapp {
+      background: var(--accent);
+      color: #052e16;
+    }
+
+    .btn-whatsapp:hover {
+      background: var(--accent-dark);
       color: #fff;
     }
 
@@ -330,11 +342,39 @@
       border-color: var(--primary);
     }
 
+    .form-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
     #form-status {
       margin-top: 1rem;
       font-size: 0.95rem;
       color: var(--accent);
       display: none;
+    }
+
+    /* Floating WhatsApp Button */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--accent);
+      color: #052e16;
+      font-weight: 700;
+      padding: 0.85rem 1.25rem;
+      border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 8px 25px rgba(34, 197, 94, 0.35);
+      z-index: 200;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .whatsapp-float:hover {
+      transform: translateY(-3px);
+      background: var(--accent-dark);
+      color: #fff;
     }
 
     footer {
@@ -348,6 +388,9 @@
     @media (max-width: 640px) {
       .nav-links {
         display: none;
+      }
+      .form-actions {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -381,152 +424,3 @@
   <section id="services">
     <div class="section-title">
       <h2>Services & Pricing</h2>
-      <p>Budget-friendly starter packages to get you online immediately.</p>
-    </div>
-
-    <div class="grid">
-      <!-- Portfolio at 49 -->
-      <div class="card">
-        <span class="popular-tag">Starter Deal</span>
-        <div>
-          <h3>Portfolio Website</h3>
-          <div class="price">₹49 <span>/ only</span></div>
-          <p class="desc">Clean personal portfolio for students, freelancers, designers, and creators.</p>
-          <ul class="features">
-            <li>Responsive single-page portfolio layout</li>
-            <li>About, skills, projects &amp; resume sections</li>
-            <li>Direct contact form &amp; social profile links</li>
-            <li>Fast loading &amp; mobile-friendly design</li>
-            <li>24-hour quick delivery</li>
-          </ul>
-        </div>
-        <a href="#contact" class="btn btn-outline" onclick="selectPackage('Portfolio Website (₹49)')">Get Portfolio at ₹49</a>
-      </div>
-
-      <!-- Featured E-Commerce Offer at 199 -->
-      <div class="card featured">
-        <span class="popular-tag">Best Value</span>
-        <div>
-          <h3>E-Commerce Website</h3>
-          <div class="price">₹199 <span>/ starter setup</span></div>
-          <p class="desc">Launch your online store quickly with a clean, mobile-first storefront.</p>
-          <ul class="features">
-            <li>Responsive product catalog &amp; grid layout</li>
-            <li>Shopping cart &amp; direct order / WhatsApp checkout</li>
-            <li>Product categories &amp; search-friendly structure</li>
-            <li>Mobile optimization &amp; basic branding setup</li>
-            <li>Fast delivery (24–48 hours)</li>
-          </ul>
-        </div>
-        <a href="#contact" class="btn btn-primary" onclick="selectPackage('E-Commerce Website (₹199)')">Order Store at ₹199</a>
-      </div>
-
-      <!-- Custom Web App -->
-      <div class="card">
-        <div>
-          <h3>Custom Business Website</h3>
-          <div class="price">₹499+ <span>/ custom quote</span></div>
-          <p class="desc">Multi-page websites with custom integrations and payment gateways.</p>
-          <ul class="features">
-            <li>Up to 5 custom pages</li>
-            <li>Payment gateway / backend integration</li>
-            <li>SEO &amp; performance optimization</li>
-            <li>Priority post-launch support</li>
-          </ul>
-        </div>
-        <a href="#contact" class="btn btn-outline" onclick="selectPackage('Custom Business Website')">Request Quote</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Sample Work Section -->
-  <section id="projects">
-    <div class="section-title">
-      <h2>Recent Projects</h2>
-      <p>Examples of clean, mobile-ready layouts built for clients.</p>
-    </div>
-
-    <div class="grid">
-      <div class="project-card">
-        <div class="project-thumb">UrbanThread Storefront</div>
-        <div class="project-body">
-          <h3>Apparel E-Commerce Store</h3>
-          <p>Mobile-first catalog with category filters, cart drawer, and instant order checkout.</p>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <div class="project-thumb">DevFolio Personal</div>
-        <div class="project-body">
-          <h3>Developer &amp; Designer Portfolio</h3>
-          <p>Sleek one-page portfolio showcasing projects, skills, and instant contact links.</p>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <div class="project-thumb">FreshBasket Local</div>
-        <div class="project-body">
-          <h3>Grocery &amp; Essentials Shop</h3>
-          <p>Quick-order online store designed for neighborhood delivery and mobile shoppers.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact Section -->
-  <section id="contact">
-    <div class="section-title">
-      <h2>Book Your Website</h2>
-      <p>Fill out your details below and I’ll get back to you within a few hours.</p>
-    </div>
-
-    <div class="contact-box">
-      <form id="inquiry-form" onsubmit="handleSubmit(event)">
-        <div class="form-group">
-          <label for="name">Your Name</label>
-          <input type="text" id="name" required placeholder="e.g., Karthik R." />
-        </div>
-
-        <div class="form-group">
-          <label for="contact-info">Email or WhatsApp Number</label>
-          <input type="text" id="contact-info" required placeholder="e.g., +91 98765 43210 or you@email.com" />
-        </div>
-
-        <div class="form-group">
-          <label for="package">Selected Package</label>
-          <select id="package">
-            <option value="Portfolio Website (₹49)">Portfolio Website — ₹49</option>
-            <option value="E-Commerce Website (₹199)" selected>E-Commerce Website — ₹199</option>
-            <option value="Custom Business Website">Custom Business Website</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label for="details">Project Details</label>
-          <textarea id="details" rows="4" placeholder="Tell me briefly about your portfolio or products..."></textarea>
-        </div>
-
-        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Inquiry</button>
-        <p id="form-status">Thanks! Your request has been recorded. Connect your email/WhatsApp endpoint to receive live submissions.</p>
-      </form>
-    </div>
-  </section>
-
-  <footer>
-    <p>&copy; 2026 Freelance Web Studio. All rights reserved.</p>
-  </footer>
-
-  <script>
-    function selectPackage(pkgName) {
-      const select = document.getElementById('package');
-      select.value = pkgName;
-    }
-
-    function handleSubmit(e) {
-      e.preventDefault();
-      const status = document.getElementById('form-status');
-      status.style.display = 'block';
-    }
-  </script>
-</body>
-</html>
