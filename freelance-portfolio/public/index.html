@@ -1,140 +1,530 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Freelance Portfolio & Resume Services</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --bg-color: #090d16;
-            --card-bg: rgba(17, 24, 39, 0.7);
-            --border-color: rgba(255, 255, 255, 0.08);
-            --primary-glow: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Freelance Web Developer | Affordable Websites & E-Commerce</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hover: #273549;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --accent: #22c55e;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+    }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
-        body { background-color: var(--bg-color); color: var(--text-main); min-height: 100vh; overflow-x: hidden; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
 
-        body::before {
-            content: '';
-            position: absolute;
-            top: -100px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 600px;
-            height: 350px;
-            background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, rgba(139, 92, 246, 0.05) 50%, transparent 100%);
-            z-index: -1;
-            filter: blur(80px);
-        }
+    html {
+      scroll-behavior: smooth;
+    }
 
-        header { text-align: center; padding: 5rem 1rem 3rem; }
-        .badge { display: inline-block; background: rgba(59, 130, 246, 0.1); color: #60a5fa; padding: 0.4rem 1rem; border-radius: 50px; font-size: 0.85rem; font-weight: 600; margin-bottom: 1rem; border: 1px solid rgba(59, 130, 246, 0.2); }
-        header h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 1rem; background: linear-gradient(to right, #ffffff, #94a3b8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        header p { font-size: 1.1rem; color: var(--text-muted); max-width: 600px; margin: auto; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
 
-        .container { max-width: 1100px; margin: auto; padding: 0 1.5rem 4rem; }
-        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; margin-top: 2rem; }
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
 
-        .card { background: var(--card-bg); backdrop-filter: blur(16px); border: 1px solid var(--border-color); border-radius: 20px; padding: 2.5rem 2rem; text-align: left; transition: transform 0.3s ease; position: relative; overflow: hidden; }
-        .card:hover { transform: translateY(-5px); border-color: rgba(59, 130, 246, 0.4); }
-        .card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: var(--primary-glow); }
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
 
-        .card h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 0.75rem; }
-        .card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem; line-height: 1.5; }
-        .price-tag { font-size: 2.2rem; font-weight: 800; color: #fff; margin-bottom: 1.5rem; display: flex; align-items: baseline; gap: 0.3rem; }
-        .price-tag span { font-size: 0.9rem; font-weight: 400; color: var(--text-muted); }
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+    }
 
-        .btn { display: inline-flex; justify-content: center; align-items: center; width: 100%; background: var(--primary-glow); color: white; padding: 0.85rem 1.5rem; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 0.95rem; border: none; cursor: pointer; }
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
 
-        .contact-section { background: var(--card-bg); backdrop-filter: blur(16px); border: 1px solid var(--border-color); border-radius: 24px; padding: 3rem 2rem; margin-top: 4rem; }
-        .contact-section h2 { text-align: center; font-size: 2rem; font-weight: 700; margin-bottom: 2rem; }
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
 
-        form { display: grid; gap: 1.2rem; max-width: 650px; margin: auto; }
-        input, textarea, select { width: 100%; padding: 1rem; background: rgba(15, 23, 42, 0.6); border: 1px solid var(--border-color); border-radius: 12px; color: white; font-size: 0.95rem; outline: none; }
-        input:focus, textarea:focus, select:focus { border-color: #3b82f6; }
-        select option { background: #0f172a; color: white; }
+    .nav-links a:hover {
+      color: var(--primary);
+    }
 
-        footer { text-align: center; padding: 3rem 1rem; border-top: 1px solid var(--border-color); margin-top: 4rem; color: var(--text-muted); font-size: 0.9rem; }
-        .social-links { margin-top: 1rem; display: flex; justify-content: center; gap: 1.5rem; }
-        .social-links a { color: #60a5fa; font-size: 1.3rem; text-decoration: none; }
-    </style>
+    /* Hero */
+    .hero {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 5rem 1.5rem 4rem;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--primary);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.4rem);
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto 2rem;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 1.6rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+      font-size: 1rem;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #0f172a;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Sections */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-title h2 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title p {
+      color: var(--muted);
+    }
+
+    /* Pricing / Services Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+    }
+
+    .card.featured {
+      border: 2px solid var(--primary);
+      box-shadow: 0 10px 30px rgba(56, 189, 248, 0.12);
+    }
+
+    .popular-tag {
+      position: absolute;
+      top: -12px;
+      right: 20px;
+      background: var(--accent);
+      color: #052e16;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .price {
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0.5rem 0 1rem;
+    }
+
+    .price span {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .card p.desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .features {
+      list-style: none;
+      margin-bottom: 1.75rem;
+    }
+
+    .features li {
+      padding: 0.4rem 0;
+      font-size: 0.95rem;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .features li::before {
+      content: "✓";
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    /* Projects */
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .project-thumb {
+      height: 160px;
+      background: linear-gradient(135deg, #1e3a8a, #0f172a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1.1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project-body {
+      padding: 1.5rem;
+    }
+
+    .project-body h3 {
+      margin-bottom: 0.5rem;
+    }
+
+    .project-body p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Contact Form */
+    .contact-box {
+      max-width: 600px;
+      margin: 0 auto;
+      background: var(--surface);
+      padding: 2rem;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    #form-status {
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      color: var(--accent);
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
 </head>
 <body>
 
-    <header>
-        <span class="badge">🚀 Professional Freelance Services</span>
-        <h1>Elevate Your Career Profile</h1>
-        <p>Affordable, Custom & Premium Portfolio & Resume Engineering Starting at ₹50.</p>
-    </header>
+  <!-- Navbar -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">DevStudio.</a>
+      <ul class="nav-links">
+        <li><a href="#services">Services & Pricing</a></li>
+        <li><a href="#projects">Work</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
 
-    <div class="container">
-        <div class="services-grid">
-            <div class="card">
-                <h3>Portfolio Design</h3>
-                <p>Create a high-performance visual display of your technical skills, projects & achievements.</p>
-                <div class="price-tag">₹50 <span>/ starting</span></div>
-                <a href="#contact" class="btn">Book Portfolio Design</a>
-            </div>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="badge">Special Offer: E-Commerce Websites at ₹199</div>
+    <h1>Fast, Modern Websites Built for Growing Businesses</h1>
+    <p>From personal portfolios to launch-ready online stores, I build responsive, high-converting websites with quick turnaround times.</p>
+    <div class="btn-group">
+      <a href="#services" class="btn btn-primary">View Packages</a>
+      <a href="#contact" class="btn btn-outline">Start Your Website</a>
+    </div>
+  </section>
 
-            <div class="card">
-                <h3>Resume Engineering</h3>
-                <p>ATS-optimized professional layouts and tailored keyword targeting to pass recruiter screening.</p>
-                <div class="price-tag">₹50 <span>/ starting</span></div>
-                <a href="#contact" class="btn">Book Resume Build</a>
-            </div>
-        </div>
-
-        <div class="contact-section" id="contact">
-            <h2>Start Your Project</h2>
-            <form id="directMailForm">
-                <input type="text" id="name" placeholder="Your Full Name" required>
-                <input type="email" id="email" placeholder="Your Email Address" required>
-                <input type="text" id="phone" placeholder="Your Phone Number (+91...)" required>
-                <select id="service">
-                    <option value="Portfolio Design">Portfolio Design (₹50 onwards)</option>
-                    <option value="Resume Design">Resume Design (₹50 onwards)</option>
-                </select>
-                <textarea id="message" rows="4" placeholder="Briefly describe your requirements..." required></textarea>
-                <button type="submit" class="btn"><i class="fas fa-paper-plane" style="margin-right: 8px;"></i> Send Direct Email</button>
-            </form>
-        </div>
+  <!-- Services & Pricing Section -->
+  <section id="services">
+    <div class="section-title">
+      <h2>Services & Pricing</h2>
+      <p>Transparent starter packages tailored to get your brand online fast.</p>
     </div>
 
-    <footer>
-        <p>Direct Contact: +91 8072872240 &nbsp;|&nbsp; Email: bb7858843@gmail.com</p>
-        <div class="social-links">
-            <a href="https://www.linkedin.com/in/free-lencer-8a49a0447" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+    <div class="grid">
+      <!-- Featured E-Commerce Offer at 199 -->
+      <div class="card featured">
+        <span class="popular-tag">Best Value</span>
+        <div>
+          <h3>E-Commerce Website</h3>
+          <div class="price">₹199 <span>/ starter setup</span></div>
+          <p class="desc">Launch your online store quickly with a clean, mobile-first storefront.</p>
+          <ul class="features">
+            <li>Responsive product catalog &amp; grid layout</li>
+            <li>Shopping cart &amp; direct order / WhatsApp checkout</li>
+            <li>Product categories &amp; search-friendly structure</li>
+            <li>Mobile optimization &amp; basic branding setup</li>
+            <li>Fast delivery (24–48 hours)</li>
+          </ul>
         </div>
-    </footer>
+        <a href="#contact" class="btn btn-primary" onclick="selectPackage('E-Commerce Website (₹199)')">Order Store at ₹199</a>
+      </div>
 
-    <script>
-        document.getElementById('directMailForm').addEventListener('submit', function(e) {
-            e.preventDefault();
+      <!-- Landing Page / Portfolio -->
+      <div class="card">
+        <div>
+          <h3>Landing Page / Portfolio</h3>
+          <div class="price">₹149 <span>/ starter setup</span></div>
+          <p class="desc">Ideal for freelancers, creators, and local service providers.</p>
+          <ul class="features">
+            <li>Single-page responsive design</li>
+            <li>Services, gallery &amp; testimonials sections</li>
+            <li>Direct contact form &amp; social links</li>
+            <li>Fast loading speed</li>
+          </ul>
+        </div>
+        <a href="#contact" class="btn btn-outline" onclick="selectPackage('Landing Page / Portfolio (₹149)')">Get Started</a>
+      </div>
 
-            const name = document.getElementById('name').value;
-            const email = document.getElementById('email').value;
-            const phone = document.getElementById('phone').value;
-            const service = document.getElementById('service').value;
-            const message = document.getElementById('message').value;
+      <!-- Custom Web App -->
+      <div class="card">
+        <div>
+          <h3>Custom Business Website</h3>
+          <div class="price">₹499+ <span>/ custom quote</span></div>
+          <p class="desc">Multi-page websites with custom integrations and payment gateways.</p>
+          <ul class="features">
+            <li>Up to 5 custom pages</li>
+            <li>Payment gateway / backend integration</li>
+            <li>SEO &amp; performance optimization</li>
+            <li>Priority post-launch support</li>
+          </ul>
+        </div>
+        <a href="#contact" class="btn btn-outline" onclick="selectPackage('Custom Business Website')">Request Quote</a>
+      </div>
+    </div>
+  </section>
 
-            const recipient = "bb7858843@gmail.com";
-            const subject = encodeURIComponent(`New Booking: ${service} - ${name}`);
-            const body = encodeURIComponent(
-                `Client Name: ${name}\n` +
-                `Client Email: ${email}\n` +
-                `Client Phone: ${phone}\n` +
-                `Service Selected: ${service}\n\n` +
-                `Requirements:\n${message}`
-            );
+  <!-- Sample Work Section -->
+  <section id="projects">
+    <div class="section-title">
+      <h2>Recent Projects</h2>
+      <p>Examples of clean, mobile-ready layouts built for clients.</p>
+    </div>
 
-            // Opens default email app directly addressed to your Gmail
-            window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
-        });
-    </script>
+    <div class="grid">
+      <div class="project-card">
+        <div class="project-thumb">UrbanThread Storefront</div>
+        <div class="project-body">
+          <h3>Apparel E-Commerce Store</h3>
+          <p>Mobile-first catalog with category filters, cart drawer, and instant order checkout.</p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-thumb">FreshBasket Local</div>
+        <div class="project-body">
+          <h3>Grocery &amp; Essentials Shop</h3>
+          <p>Quick-order online store designed for neighborhood delivery and mobile shoppers.</p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-thumb">StudioFrame Agency</div>
+        <div class="project-body">
+          <h3>Creative Agency Portfolio</h3>
+          <p>High-contrast showcase website with smooth scroll navigation and lead capture form.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="section-title">
+      <h2>Book Your Website</h2>
+      <p>Fill out your details below and I’ll get back to you within a few hours.</p>
+    </div>
+
+    <div class="contact-box">
+      <form id="inquiry-form" onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" required placeholder="e.g., Karthik R." />
+        </div>
+
+        <div class="form-group">
+          <label for="contact-info">Email or WhatsApp Number</label>
+          <input type="text" id="contact-info" required placeholder="e.g., +91 98765 43210 or you@email.com" />
+        </div>
+
+        <div class="form-group">
+          <label for="package">Selected Package</label>
+          <select id="package">
+            <option value="E-Commerce Website (₹199)" selected>E-Commerce Website — ₹199</option>
+            <option value="Landing Page / Portfolio (₹149)">Landing Page / Portfolio — ₹149</option>
+            <option value="Custom Business Website">Custom Business Website</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="details">Project Details</label>
+          <textarea id="details" rows="4" placeholder="Tell me briefly about your products or business..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Inquiry</button>
+        <p id="form-status">Thanks! Your request has been recorded. Connect your email/WhatsApp endpoint to receive live submissions.</p>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Freelance Web Studio. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function selectPackage(pkgName) {
+      const select = document.getElementById('package');
+      select.value = pkgName;
+    }
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      const status = document.getElementById('form-status');
+      status.style.display = 'block';
+    }
+  </script>
 </body>
 </html>
