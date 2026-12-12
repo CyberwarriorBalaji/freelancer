@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Freelance Web Developer | Affordable Websites & E-Commerce</title>
+  <title>Freelance Web Developer | Portfolios at ₹49 & E-Commerce at ₹199</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -368,9 +368,9 @@
 
   <!-- Hero Section -->
   <section class="hero">
-    <div class="badge">Special Offer: E-Commerce Websites at ₹199</div>
-    <h1>Fast, Modern Websites Built for Growing Businesses</h1>
-    <p>From personal portfolios to launch-ready online stores, I build responsive, high-converting websites with quick turnaround times.</p>
+    <div class="badge">Portfolios at ₹49 • E-Commerce Websites at ₹199</div>
+    <h1>Fast, Modern Websites Built for Individuals &amp; Businesses</h1>
+    <p>Get your personal portfolio live for just ₹49 or launch a complete starter online store for ₹199—clean, mobile-responsive, and delivered fast.</p>
     <div class="btn-group">
       <a href="#services" class="btn btn-primary">View Packages</a>
       <a href="#contact" class="btn btn-outline">Start Your Website</a>
@@ -381,10 +381,28 @@
   <section id="services">
     <div class="section-title">
       <h2>Services & Pricing</h2>
-      <p>Transparent starter packages tailored to get your brand online fast.</p>
+      <p>Budget-friendly starter packages to get you online immediately.</p>
     </div>
 
     <div class="grid">
+      <!-- Portfolio at 49 -->
+      <div class="card">
+        <span class="popular-tag">Starter Deal</span>
+        <div>
+          <h3>Portfolio Website</h3>
+          <div class="price">₹49 <span>/ only</span></div>
+          <p class="desc">Clean personal portfolio for students, freelancers, designers, and creators.</p>
+          <ul class="features">
+            <li>Responsive single-page portfolio layout</li>
+            <li>About, skills, projects &amp; resume sections</li>
+            <li>Direct contact form &amp; social profile links</li>
+            <li>Fast loading &amp; mobile-friendly design</li>
+            <li>24-hour quick delivery</li>
+          </ul>
+        </div>
+        <a href="#contact" class="btn btn-outline" onclick="selectPackage('Portfolio Website (₹49)')">Get Portfolio at ₹49</a>
+      </div>
+
       <!-- Featured E-Commerce Offer at 199 -->
       <div class="card featured">
         <span class="popular-tag">Best Value</span>
@@ -401,22 +419,6 @@
           </ul>
         </div>
         <a href="#contact" class="btn btn-primary" onclick="selectPackage('E-Commerce Website (₹199)')">Order Store at ₹199</a>
-      </div>
-
-      <!-- Landing Page / Portfolio -->
-      <div class="card">
-        <div>
-          <h3>Landing Page / Portfolio</h3>
-          <div class="price">₹149 <span>/ starter setup</span></div>
-          <p class="desc">Ideal for freelancers, creators, and local service providers.</p>
-          <ul class="features">
-            <li>Single-page responsive design</li>
-            <li>Services, gallery &amp; testimonials sections</li>
-            <li>Direct contact form &amp; social links</li>
-            <li>Fast loading speed</li>
-          </ul>
-        </div>
-        <a href="#contact" class="btn btn-outline" onclick="selectPackage('Landing Page / Portfolio (₹149)')">Get Started</a>
       </div>
 
       <!-- Custom Web App -->
@@ -454,18 +456,18 @@
       </div>
 
       <div class="project-card">
-        <div class="project-thumb">FreshBasket Local</div>
+        <div class="project-thumb">DevFolio Personal</div>
         <div class="project-body">
-          <h3>Grocery &amp; Essentials Shop</h3>
-          <p>Quick-order online store designed for neighborhood delivery and mobile shoppers.</p>
+          <h3>Developer &amp; Designer Portfolio</h3>
+          <p>Sleek one-page portfolio showcasing projects, skills, and instant contact links.</p>
         </div>
       </div>
 
       <div class="project-card">
-        <div class="project-thumb">StudioFrame Agency</div>
+        <div class="project-thumb">FreshBasket Local</div>
         <div class="project-body">
-          <h3>Creative Agency Portfolio</h3>
-          <p>High-contrast showcase website with smooth scroll navigation and lead capture form.</p>
+          <h3>Grocery &amp; Essentials Shop</h3>
+          <p>Quick-order online store designed for neighborhood delivery and mobile shoppers.</p>
         </div>
       </div>
     </div>
@@ -493,15 +495,15 @@
         <div class="form-group">
           <label for="package">Selected Package</label>
           <select id="package">
+            <option value="Portfolio Website (₹49)">Portfolio Website — ₹49</option>
             <option value="E-Commerce Website (₹199)" selected>E-Commerce Website — ₹199</option>
-            <option value="Landing Page / Portfolio (₹149)">Landing Page / Portfolio — ₹149</option>
             <option value="Custom Business Website">Custom Business Website</option>
           </select>
         </div>
 
         <div class="form-group">
           <label for="details">Project Details</label>
-          <textarea id="details" rows="4" placeholder="Tell me briefly about your products or business..."></textarea>
+          <textarea id="details" rows="4" placeholder="Tell me briefly about your portfolio or products..."></textarea>
         </div>
 
         <button type="submit" class="btn btn-primary" style="width: 100%;">Send Inquiry</button>
