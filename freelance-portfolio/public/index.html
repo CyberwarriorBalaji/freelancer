@@ -346,7 +346,7 @@
     }
 
     .contact-item-value {
-      font-size: 1.15rem;
+      font-size: 1.05rem;
       font-weight: 700;
       color: var(--text);
       display: flex;
@@ -354,6 +354,7 @@
       justify-content: space-between;
       gap: 0.5rem;
       flex-wrap: wrap;
+      word-break: break-all;
     }
 
     .copy-btn {
@@ -365,6 +366,7 @@
       font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .copy-btn:hover {
@@ -592,27 +594,35 @@
   <!-- Direct Contact & Quick Message Section -->
   <section id="contact">
     <div class="section-title">
-      <h2>Contact & Direct Message</h2>
-      <p>Reach out directly via WhatsApp, Call, SMS, or send your project details below.</p>
+      <h2>Contact &amp; Direct Message</h2>
+      <p>Reach out directly via WhatsApp, Email, Call, or SMS—or send your details below.</p>
     </div>
 
     <div class="contact-wrapper">
       <!-- Left Column: Direct Contact Details -->
       <div class="direct-contact-card">
         <h3>Direct Contact Details</h3>
-        <p class="sub">Prefer a quick chat? Message or call directly—fast response guaranteed.</p>
+        <p class="sub">Prefer a quick chat or direct email? Reach out anytime—fast response guaranteed.</p>
 
         <div class="contact-item">
           <div class="contact-item-label">WhatsApp &amp; Phone</div>
           <div class="contact-item-value">
             <span>+91 80728 72240</span>
-            <button type="button" class="copy-btn" onclick="copyPhone(this)">Copy</button>
+            <button type="button" class="copy-btn" onclick="copyText('+918072872240', this)">Copy</button>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-item-label">Direct Email</div>
+          <div class="contact-item-value">
+            <span>sec25sc059@sairamtap.edu.in</span>
+            <button type="button" class="copy-btn" onclick="copyText('sec25sc059@sairamtap.edu.in', this)">Copy</button>
           </div>
         </div>
 
         <div class="contact-item">
           <div class="contact-item-label">Availability &amp; Turnaround</div>
-          <div class="contact-item-value" style="font-size: 1rem; font-weight: 600;">
+          <div class="contact-item-value" style="font-size: 0.98rem; font-weight: 600;">
             <span>Mon – Sun • 9:00 AM – 10:00 PM IST</span>
           </div>
         </div>
@@ -627,6 +637,13 @@
             Message Directly on WhatsApp
           </a>
 
+          <a
+            href="mailto:sec25sc059@sairamtap.edu.in?subject=Website%20Inquiry&body=Hi!%20I'm%20interested%20in%20getting%20a%20website%20built."
+            class="btn btn-primary"
+          >
+            Direct to Email
+          </a>
+
           <a href="tel:+918072872240" class="btn btn-outline">
             Call Now: +91 80728 72240
           </a>
@@ -639,19 +656,15 @@
 
       <!-- Right Column: Custom Order / Message Builder -->
       <div class="contact-box">
-        <form id="inquiry-form" onsubmit="sendEmail(event)">
-          <!-- Optional: Replace with your free key from https://web3forms.com if you also want email delivery -->
-          <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY" />
-          <input type="hidden" name="subject" value="New Website Order Inquiry" />
-
+        <form id="inquiry-form" onsubmit="sendDirectEmail(event)">
           <div class="form-group">
             <label for="name">Your Name</label>
-            <input type="text" id="name" name="name" required placeholder="e.g., Karthik R." />
+            <input type="text" id="name" name="name" required placeholder="e.g., Balaji P." />
           </div>
 
           <div class="form-group">
             <label for="contact-info">Your WhatsApp or Email</label>
-            <input type="text" id="contact-info" name="contact" required placeholder="e.g., +91 98765 43210" />
+            <input type="text" id="contact-info" name="contact" required placeholder="e.g., +91 98765 43210 or you@email.com" />
           </div>
 
           <div class="form-group">
@@ -670,7 +683,7 @@
 
           <div class="form-actions">
             <button type="button" class="btn btn-whatsapp" onclick="sendWhatsApp()">Send via WhatsApp</button>
-            <button type="submit" class="btn btn-primary" id="email-btn">Send via Email</button>
+            <button type="submit" class="btn btn-primary">Send via Email</button>
           </div>
 
           <p id="form-status"></p>
@@ -690,18 +703,23 @@
   </a>
 
   <footer>
-    <p>&copy; 2026 Freelance Web Studio | Direct WhatsApp &amp; Call: <a href="https://wa.me/918072872240" style="color: var(--primary); text-decoration: none;">+91 80728 72240</a></p>
+    <p>
+      &copy; 2026 Freelance Web Studio |
+      WhatsApp: <a href="https://wa.me/918072872240" style="color: var(--primary); text-decoration: none;">+91 80728 72240</a> |
+      Email: <a href="mailto:sec25sc059@sairamtap.edu.in" style="color: var(--primary); text-decoration: none;">sec25sc059@sairamtap.edu.in</a>
+    </p>
   </footer>
 
   <script>
     const MY_WHATSAPP_NUMBER = "918072872240";
+    const MY_EMAIL = "sec25sc059@sairamtap.edu.in";
 
     function selectPackage(pkgName) {
       document.getElementById('package').value = pkgName;
     }
 
-    function copyPhone(btn) {
-      navigator.clipboard.writeText("+918072872240").then(() => {
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text).then(() => {
         const original = btn.textContent;
         btn.textContent = "Copied!";
         setTimeout(() => {
@@ -710,7 +728,7 @@
       });
     }
 
-    // Automatic WhatsApp Message Builder
+    // Direct WhatsApp Message Builder
     function sendWhatsApp() {
       const name = document.getElementById('name').value.trim();
       const contact = document.getElementById('contact-info').value.trim();
@@ -733,49 +751,30 @@
       window.open(url, "_blank");
     }
 
-    // Automatic Email Delivery via Web3Forms
-    async function sendEmail(e) {
+    // Direct Email Builder (opens default email client with pre-filled details)
+    function sendDirectEmail(e) {
       e.preventDefault();
-      const form = document.getElementById('inquiry-form');
+      const name = document.getElementById('name').value.trim();
+      const contact = document.getElementById('contact-info').value.trim();
+      const pkg = document.getElementById('package').value;
+      const details = document.getElementById('details').value.trim();
       const status = document.getElementById('form-status');
-      const btn = document.getElementById('email-btn');
 
-      btn.disabled = true;
-      btn.textContent = "Sending...";
-      status.style.display = "none";
+      const subject = `Website Order: ${pkg} - from ${name}`;
+      const body =
+        `Hi,\n\nI want to order a website.\n\n` +
+        `Name: ${name}\n` +
+        `Contact: ${contact}\n` +
+        `Package: ${pkg}\n` +
+        `Details: ${details || "Not specified"}\n\n` +
+        `Thanks!`;
 
-      const formData = new FormData(form);
-      const object = Object.fromEntries(formData);
-      const json = JSON.stringify(object);
+      const mailtoUrl = `mailto:${MY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = mailtoUrl;
 
-      try {
-        const response = await fetch("https://api.web3forms.com/submit", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json"
-          },
-          body: json
-        });
-        const result = await response.json();
-
-        status.style.display = "block";
-        if (result.success) {
-          status.style.color = "#22c55e";
-          status.textContent = "Message sent! I received your inquiry and will reply soon.";
-          form.reset();
-        } else {
-          status.style.color = "#f87171";
-          status.textContent = "Email key not configured yet — click 'Send via WhatsApp' to message directly!";
-        }
-      } catch (err) {
-        status.style.display = "block";
-        status.style.color = "#f87171";
-        status.textContent = "Network error. Please click 'Send via WhatsApp' instead.";
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Send via Email";
-      }
+      status.style.display = "block";
+      status.style.color = "#22c55e";
+      status.textContent = `Opening your email app to send directly to ${MY_EMAIL}...`;
     }
   </script>
 </body>
